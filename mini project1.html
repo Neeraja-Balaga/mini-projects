@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emergency Blood Request System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Emergency Blood Request</h2>
+
+    <input type="text" id="patientName" placeholder="Patient Name">
+
+    <select id="bloodGroup">
+        <option value="">Select Blood Group</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+    </select>
+
+    <input type="text" id="hospital" placeholder="Hospital Name">
+
+    <input type="text" id="contact" placeholder="Contact Number">
+
+    <button onclick="submitRequest()">Send Emergency Request</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function submitRequest() {
+    let name = document.getElementById("patientName").value;
+    let blood = document.getElementById("bloodGroup").value;
+    let hospital = document.getElementById("hospital").value;
+    let contact = document.getElementById("contact").value;
+
+    if(name === "" || blood === "" || hospital === "" || contact === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+        "Emergency Request Sent Successfully!<br>" +
+        "Patient: " + name +
+        "<br>Blood Group: " + blood;
+}
+</script>
+
+</body>
+</html>
