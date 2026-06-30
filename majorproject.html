@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Blood Request System</title>
+    <style>
+        :root {
+            --primary-color: #d9534f;
+            --primary-hover: #c9302c;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+        }
+
+        button.btn-secondary {
+            background: #6c757d;
+        }
+
+        button.btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        /* Pulse loader for processing slide */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .warning { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="slide active" id="slide1">
+        <h2>Emergency Blood Request</h2>
+        <p>Welcome to the Rapid Response Blood Portal. If you are in critical need of a blood transfusion compatibility allocation, proceed forward immediately.</p>
+        <button onclick="nextSlide(2)">Start Emergency Request</button>
+    </div>
+
+    <div class="slide" id="slide2">
+        <h2>Patient Details</h2>
+        <div class="input-group">
+            <label for="patientName">Patient Full Name</label>
+            <input type="text" id="patientName" placeholder="Enter patient name">
+        </div>
+        <div class="input-group">
+            <label for="contact">Contact Number</label>
+            <input type="tel" id="contact" placeholder="Enter emergency phone number">
+        </div>
+        <div class="btn-container">
+            <button class="btn-secondary" onclick="prevSlide(1)">Back</button>
+            <button onclick="validateSlide2()">Next</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide3">
+        <h2>Medical Information</h2>
+        <div class="input-group">
+            <label for="bloodGroup">Required Blood Group</label>
+            <select id="bloodGroup">
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="units">Units Required</label>
+            <input type="number" id="units" min="1" max="10" value="1">
+        </div>
+        <div class="btn-container">
+            <button class="btn-secondary" onclick="prevSlide(2)">Back</button>
+            <button onclick="validateSlide3()">Next</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide4">
+        <h2>Hospital Destination</h2>
+        <div class="input-group">
+            <label for="hospital">Hospital Name</label>
+            <input type="text" id="hospital" placeholder="Enter hospital name">
+        </div>
+        <div class="btn-container">
+            <button class="btn-secondary" onclick="prevSlide(3)">Back</button>
+            <button onclick="submitRequestToServer()">Submit Request</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide5">
+        <h2>Checking Real-time Stock</h2>
+        <p>Please wait while our system queries the MongoDB repository for available matches...</p>
+        <div class="loader"></div>
+        <div id="backendResponse"></div>
+    </div>
+
+    <div class="slide" id="slide6">
+        <h2>Request Processed</h2>
+        <p>Thank you for using the Emergency Blood Request System. Your dispatch sequence code has been registered.</p>
+        <p>Our logistics team is coordinating with the hospital staff right now.</p>
+        <button onclick="resetForm()">New Request</button>
+    </div>
+</div>
+
+<script>
+    let formData = {};
+
+    function showSlide(slideNumber) {
+        document.querySelectorAll('.slide').forEach(slide => slide.classList.remove('active'));
+        document.getElementById(`slide${slideNumber}`).classList.add('active');
+    }
+
+    function nextSlide(slideNumber) { showSlide(slideNumber); }
+    function prevSlide(slideNumber) { showSlide(slideNumber); }
+
+    function validateSlide2() {
+        const name = document.getElementById("patientName").value.trim();
+        const contact = document.getElementById("contact").value.trim();
+        if(!name || !contact) return alert("Please complete all patient fields.");
+        formData.patientName = name;
+        formData.contact = contact;
+        nextSlide(3);
+    }
+
+    function validateSlide3() {
+        const blood = document.getElementById("bloodGroup").value;
+        const units = document.getElementById("units").value;
+        if(!blood || !units) return alert("Please choose blood type specifications.");
+        formData.bloodGroup = blood;
+        formData.units = parseInt(units);
+        nextSlide(4);
+    }
+
+    function submitRequestToServer() {
+        const hospital = document.getElementById("hospital").value.trim();
+        if(!hospital) return alert("Please pinpoint target medical facility.");
+        formData.hospital = hospital;
+
+        nextSlide(5); // Switch to waiting panel
+
+        // API Call to Backend Node application
+        fetch('http://localhost:5000/api/blood-request', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        })
+        .then(res => res.json())
+        .then(data => {
+            const respDiv = document.getElementById("backendResponse");
+            if(data.available) {
+                respDiv.innerHTML = `<div class="status-badge success">✔ ${data.message}</div><br><br><button onclick="nextSlide(6)">Proceed</button>`;
+            } else {
+                respDiv.innerHTML = `<div class="status-badge warning">⚠ ${data.message}</div><br><br><button onclick="nextSlide(6)">Proceed</button>`;
+            }
+        })
+        .catch(err => {
+            document.getElementById("backendResponse").innerHTML = `<div class="status-badge warning">Connection Error. Proceeding anyway (Simulation)</div><br><br><button onclick="nextSlide(6)">Proceed</button>`;
+        });
+    }
+
+    function resetForm() {
+        document.getElementById("patientName").value = "";
+        document.getElementById("contact").value = "";
+        document.getElementById("bloodGroup").value = "";
+        document.getElementById("hospital").value = "";
+        document.getElementById("backendResponse").innerHTML = "";
+        formData = {};
+        showSlide(1);
+    }
+</script>
+</body>
+</html>
